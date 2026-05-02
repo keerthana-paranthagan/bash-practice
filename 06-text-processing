@@ -1,0 +1,44 @@
+#!/bin/bash
+# Script: 07_text_processing.sh
+# Purpose: Practice grep, awk, sed, cut, sort, uniq
+
+# Create a test log file to work with
+cat > /tmp/test.log << 'EOF'
+2024-01-15 09:00:01 INFO  Service started
+2024-01-15 09:00:05 INFO  Connected to database
+2024-01-15 09:01:23 ERROR Failed to load config: file not found
+2024-01-15 09:01:30 INFO  Retrying connection
+2024-01-15 09:02:00 ERROR Timeout connecting to cache
+2024-01-15 09:02:01 WARN  Using fallback cache
+2024-01-15 09:05:00 INFO  Health check passed
+2024-01-15 09:10:00 ERROR Database connection lost
+2024-01-15 09:10:05 INFO  Attempting reconnect
+2024-01-15 09:10:10 INFO  Reconnected successfully
+EOF
+
+echo "=== Test Log ==="
+cat /tmp/test.log
+echo ""
+
+echo "=== 1. All ERROR lines (grep) ==="
+grep "ERROR" /tmp/test.log
+
+echo ""
+echo "=== 2. Count of each log level (grep + sort + uniq) ==="
+grep -oE "(INFO|ERROR|WARN)" /tmp/test.log | sort | uniq -c | sort -rn
+
+echo ""
+echo "=== 3. Just the messages (awk — field 4 onwards) ==="
+awk '{print $4, $5, $6, $7, $8}' /tmp/test.log
+
+echo ""
+echo "=== 4. Replace ERROR with [CRITICAL] (sed) ==="
+sed 's/ERROR/[CRITICAL]/g' /tmp/test.log
+
+echo ""
+echo "=== 5. Just the timestamps (cut) ==="
+cut -d' ' -f1,2 /tmp/test.log
+
+echo ""
+echo "=== 6. Most common error type ==="
+grep "ERROR" /tmp/test.log | awk '{print $4}' | sort | uniq -c | sort -rn | head -3

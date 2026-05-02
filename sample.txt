@@ -1,0 +1,10 @@
+Hello World
+hello world
+This is a test file
+Error: something failed
+DEBUG: ignore this
+Visit https://old-url.com for info
+APP_VERSION=2.0
+Line 8
+Line 9
+Line 10
